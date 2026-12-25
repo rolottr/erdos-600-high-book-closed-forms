@@ -1,0 +1,24 @@
+{
+  "n13_exact_cells": {
+    "M_10(13)": 72,
+    "M_11(13)": 78,
+    "M_6(13)": 60,
+    "M_7(13)": 63,
+    "M_8(13)": 66,
+    "M_9(13)": 70
+  },
+  "n14_exact_cells": {
+    "M_10(14)": 84,
+    "M_11(14)": 84,
+    "M_12(14)": 91,
+    "M_7(14)": 71,
+    "M_8(14)": 75,
+    "M_9(14)": 78
+  },
+  "problem": 600,
+  "theorem1_primal_instances": 36,
+  "theorem1_t_verified_max": 50,
+  "theorem2_s3_formula": "h_3(n) = n - 1 for all n >= 7",
+  "theorem3_s4_formula": "h_4(n) = n (3|n, n>=9) and n+2 (3!|n, n>=8)",
+  "theorem4_s5_formula": "h_5(n) = ceil(3(n-1)/2) for all n >= 10, n != 12"
+}
