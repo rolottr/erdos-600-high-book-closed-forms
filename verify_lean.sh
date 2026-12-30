@@ -6,7 +6,9 @@ verify_project() (
     shift
     lean --version
     lake build "$@"
-    lake env leanchecker "$@"
+    for mod in "$@"; do
+        lake env leanchecker "$mod"
+    done
     python3 ../audit.py
 )
 case "${1:-all}" in

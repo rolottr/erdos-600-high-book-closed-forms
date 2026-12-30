@@ -23,6 +23,8 @@ jobs:
       LEAN_NUM_THREADS: 3
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Raise vm.max_map_count for Lean olean mmaps
+        run: sudo sysctl -w vm.max_map_count=262144
       - name: Install elan
         working-directory: ${{ runner.temp }}
         run: |
