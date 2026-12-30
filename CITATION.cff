@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this repository if you use its proofs or computations."
+title: "Erdős Problem #600 — High-book closed forms and consecutive triangle thresholds"
+version: "0.2.0"
+authors:
+  - family-names: Martini
+    given-names: Nicolas Fernando
+    email: nmartini.dev@gmail.com
+repository-code: "https://github.com/rolottr/erdos-600-high-book-closed-forms"
+license: Apache-2.0

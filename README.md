@@ -1,6 +1,82 @@
-# Erdős Problem #600: Exact High-Book Closed Forms and Alternating Linear/Constant Gaps
+# Erdős Problem #600 — High-book closed forms and consecutive triangle thresholds
 
-**Status:** Short self-contained proofs and dual-verified small-$n$ values (independently confirmed by SAT up to $n = 14$ in Erdős Problem a Day review) for the high-book regime $r = n - 1 - s$ of Erdős Problem #600, covering universal lower bounds for all $s \ge 1$ and complete exact closed forms for $s = 3, 4, 5$. The fixed-$r$ limit question $e(n, r+1) - e(n, r) \to \infty$ remains open.
+**Both fixed-parameter limits remain open.** For each fixed $r\ge 2$, [Erdős #600](https://www.erdosproblems.com/600) asks whether, as $n\to\infty$,
+
+$$e(n,r+1)-e(n,r)\to\infty \qquad\text{and}\qquad e(n,r+1)/e(n,r)\to 1.$$
+
+Here $e(n,r)$ is the least edge count forcing an edge in at least $r$ triangles among simple graphs on $n$ vertices in which every edge belongs to a triangle. Write $F_r(n)=e(n,r)-1=M_{r-1}(n)$ for the largest admissible edge count when each edge lies in one through $r-1$ triangles.
+
+**Nicolas Fernando Martini** · [nmartini.dev@gmail.com](mailto:nmartini.dev@gmail.com) · [Apache 2.0](LICENSE) · [Citation](CITATION.cff)
+
+## What v0.2.0 adds
+
+### Two proofs of a sharp comparison
+
+For every $n$,
+
+$$e(n,3)-1\le 2\bigl(e(n,2)-1\bigr).$$
+
+Every graph with one or two triangles per edge contains a spanning subgraph with **at least half its edges** and exactly one triangle per retained edge. Apply this to a graph attaining $F_3(n)$. The factor is sharp already at $n=4$, where $K_4$ has six edges and two distinct triangles must share an edge, so $F_2(4)=3$. This finite bound leaves the limiting ratio at fixed $r=2$ unresolved.
+
+Both proofs form a graph $H$ whose vertices are triangles and whose adjacency means sharing an edge. Its maximum degree is at most three. They choose an independent set $J$ meeting each open neighborhood at most twice, with $12|J|\ge 6|V(H)|-\sum_v d_H(v)$. If the original graph has $m$ edges and $t$ triangles, exactly $3t-m$ edges lie in two triangles. Thus the right side is $2m$. The chosen triangles contribute $3|J|$ edges. Any additional triangle in their union would need three chosen neighbors, which the selection forbids.
+
+* [E600.lean](lean/camp5/E600.lean) proves `Erdos600.Structural.thin_independent`, `clean_triples`, `half_extract` and `half_threshold`. Its `triple_cover` formalizes the [Chvátal–McDiarmid–Tuza transversal bound](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v13i1r59/pdf/#page=3), proved independently in *Small transversals in hypergraphs* (V. Chvátal and C. McDiarmid, 1992) and *Covering all cliques of a graph* (Z. Tuza, 1990). A system of $b$ triples on $a$ points has a hitting set of size at most $(a+b)/4$. Here the triples are the crowded neighborhoods inside an independent set.
+* [Half.lean](lean/consecutive_two/Half.lean) proves `TrianglePacking.subcubic` and `TrianglePacking.half_extraction` by maximizing the sum of weights $6-d_H(v)$ over valid selections and redistributing those weights. [Extraction.lean](lean/consecutive_two/Extraction.lean) applies the lemma in `Erdos600.extract_half` and proves `Erdos600.consecutive_two` in the equivalent form $e(n,3)+1\le 2e(n,2)$.
+
+### Other formal results and scope
+
+The 433 named results in `E600.lean` include `frequently_large_gap` (for every fixed $r\ge2$ and $k$, the gap exceeds $k$ infinitely often) and `growing_ratio` (the ratio tends to one as $r$ grows, along any sequence of graph orders). Infinitely many large gaps leave open what happens at intervening orders. The growing-parameter hypothesis leaves out fixed $r$.
+
+[Juanfran Alcántara](https://github.com/juanfran/erdos-600-triangle-thresholds/blob/1a9a2d052be723c943827beced1f0a0dca2cb2f9/proof.md) gives stronger quantitative partial results, including long intervals of large gaps and the uniform estimate $1+O((\log r)/r)$ as $r$ grows. His [extraction examples](https://github.com/juanfran/erdos-600-triangle-thresholds/blob/1a9a2d052be723c943827beced1f0a0dca2cb2f9/extraction.md) concern losses under edge deletion. No priority claim is intended.
+
+| Project | Lean | Named results checked |
+| --- | --- | --- |
+| [camp5](lean/camp5) | 4.36.0 | 433 structural results and 4 definitional checks |
+| [consecutive_two](lean/consecutive_two) | 4.34.1 | 4 public results and 12 private helpers |
+
+[UpstreamCheck.lean](lean/camp5/UpstreamCheck.lean) checks the predicate, threshold and two statement types by reflexivity against [Formal Conjectures at 9fa70ba](https://github.com/google-deepmind/formal-conjectures/blob/9fa70ba386c1ff92350ac190374a8b728fae7f38/FormalConjectures/ErdosProblems/600.lean). The four checks concern definitions and types only. The structural proofs do not import the open problem statements. The second project adapts the [triangle definition](https://github.com/google-deepmind/formal-conjectures/blob/d3b74b2516d5aff14ed558968a7459b6718af234/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Clique.lean) and [threshold definitions](https://github.com/google-deepmind/formal-conjectures/blob/d3b74b2516d5aff14ed558968a7459b6718af234/FormalConjectures/ErdosProblems/600.lean) separately.
+
+### Gate-0 finite checks
+
+* [SAT atlas](gate0/atlas) checks 33 graph witnesses for $r=2$ at orders 3 through 15 and $r=3,4$ at orders 3 through 12. It also checks local replacements, tripartite deletions and 12 subcubic examples.
+* [Geometry and constructions](gate0/geometry) checks witnesses for 44 cells with $6\le n\le16$ and $2\le r\le5$, including the 15-vertex Kneser graph with one isolated vertex at $(16,2)$. It also checks finite geometry, palette and graph surgery examples. The averaging calculation takes the listed [A400028](https://oeis.org/A400028) values as inputs.
+* [Finite tests](gate0/constructions) check tensor constructions, completion, exchanges on all 12,068 labelled six-vertex subcubic graphs and augmentation on 6,114 nonempty triangle-covered graphs of order six.
+
+The atlas ranges overlap. Each checked graph with $m$ edges establishes $F_r(n)\ge m$. The scripts check explicit witnesses and arithmetic. They do not replay SAT unsatisfiability proofs or certify optimality of the atlas entries.
+
+The following table gives the verified witness sizes $m$ in the 44-cell packet. Each column uses the threshold parameter $r$, so the maximum allowed number of triangles per edge is $r-1$.
+
+| $n$ | $r=2$ | $r=3$ | $r=4$ | $r=5$ |
+| ---: | ---: | ---: | ---: | ---: |
+| 6 | 6 | 12 | 12 | 15 |
+| 7 | 9 | 15 | 16 | 18 |
+| 8 | 12 | 18 | 21 | 24 |
+| 9 | 18 | 21 | 27 | 28 |
+| 10 | 18 | 26 | 31 | 33 |
+| 11 | 21 | 30 | 36 | 40 |
+| 12 | 27 | 36 | 40 | 48 |
+| 13 | 30 | 39 | 45 | 53 |
+| 14 | 36 | 44 | 52 | 60 |
+| 15 | 45 | 51 | 60 | 66 |
+| 16 | 45 | 57 | 64 | 72 |
+
+### Reproduce v0.2.0
+
+Use Bash, Python 3.10+, a C++17 compiler, Git and [elan](https://github.com/leanprover/elan). The two Lake manifests pin distinct dependencies. From the repository root on Linux, run
+
+```sh
+sha256sum --strict -c SHA256SUMS
+./verify_compute.sh
+(cd lean/camp5 && lake exe cache get Mathlib)
+(cd lean/consecutive_two && lake exe cache get Mathlib)
+./verify_lean.sh
+```
+
+The compute command runs the original verifiers and all three packets, including planted failures and restored controls. Expected violation messages appear during self-tests. For one Lean project, use `./verify_lean.sh camp5` or `./verify_lean.sh consecutive_two`. Each runs a build, kernel replay with `leanchecker`, a dependency revision check and an axiom audit permitting only `propext`, `Classical.choice` and `Quot.sound`.
+
+## Original high-book results (v0.1.0)
+
+The original proofs and dual verification below concern the regime $r=n-1-s$, where $r$ changes with $n$. The Python and C++ verifiers and their constants are unchanged.
 
 > **Prior Extremal Literature & Novelty Qualification:** We do **not** claim the exact closed forms for $s = 3, 4, 5$ as new results in extremal graph theory. In the unconstrained book-Turán setting $\mathrm{ex}(n, B_p)$ (maximum edges in an $n$-vertex graph avoiding the $p$-page book $B_p = K_2 + \overline{K}_p$, initiated by Bollobás and Erdős 1975/1976), **Qiao and Zhan** (`arXiv:2001.11723`, 2020) determined $\mathrm{ex}(p+2, B_p)$ ($s=1$) and $\mathrm{ex}(p+3, B_p)$ ($s=2$), and **Yan and Zhan** (`arXiv:2010.09973`, *Indian J. Pure Appl. Math.* 56 (2025), 140–149, published online July 2023) already determined **$\mathrm{ex}(p+4, B_p)$ ($s=3$), $\mathrm{ex}(p+5, B_p)$ ($s=4$), and $\mathrm{ex}(p+6, B_p)$ ($s=5$)** (matching our formulas for $s = 3, 4, 5$, modulo a small-case discrepancy at $p = 10, n = 16$ noted below). In addition, minimum edge counts under the complement neighborhood-union condition $\delta_2^i(H) = \min_{uv \notin E(H)} |N_H(u) \cup N_H(v)| \ge s$ have an older extremal literature (e.g., Erdős–Faudree–Rousseau 1994, *Discrete Math.* 127, 139–152), which we have not exhaustively surveyed for further overlapping special cases. Note that Erdős #600 imposes the extra condition that every edge of $G$ lies in at least one triangle (so $M_{p-1}(n) \le \mathrm{ex}(n, B_p)$); our self-contained complement proofs and primal verifiers establish that equality $M_{n-2-s}(n) = \mathrm{ex}(n, B_{n-1-s})$ holds across these regimes (and note that at $n = 16, s = 5$, i.e. $p = 10$, our verified $B_{10}$-free graph $G = \overline{K_3 \cup J_{13}}$ has $97$ edges, whereas Yan & Zhan's preprint remark listed $\mathrm{ex}(16, B_{10}) = 96$ — worth checking against the published 2025 text).
 

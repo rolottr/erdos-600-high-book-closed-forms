@@ -1,0 +1,14 @@
+name = "erdos600"
+version = "0.2.0"
+defaultTargets = ["E600", "UpstreamCheck"]
+
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures"
+rev = "9fa70ba386c1ff92350ac190374a8b728fae7f38"
+
+[[lean_lib]]
+name = "E600"
+
+[[lean_lib]]
+name = "UpstreamCheck"

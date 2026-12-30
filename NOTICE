@@ -1,0 +1,8 @@
+Erdős Problem #600 — High-book closed forms and consecutive triangle thresholds
+Copyright 2026 Nicolas Fernando Martini <nmartini.dev@gmail.com>
+
+Parts of E600.lean and Extraction.lean adapt triangle and threshold definitions
+from google-deepmind/formal-conjectures, distributed under Apache-2.0.
+Copyright 2025, 2026 The Formal Conjectures Authors.
+The local developments add structural results, extraction proofs and checks
+of the problem statements. See README.md for the source revisions.
